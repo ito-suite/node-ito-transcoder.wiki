@@ -35,8 +35,17 @@ Document Dependencies
   ghostscript  python-cairo python-gi-cairo pdftohtml  poppler-utils pdf2svg libfontconfig1-dev \
   libreoffice asciidoc
 
-3D Depencies
+3D Dependencies
    meshlab xvfb
 
 ```
+
+### Built from Source
+```
+jsawk
+CMake
+yasm
+unoconv
+ufraw
+x264
 
