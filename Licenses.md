@@ -48,4 +48,25 @@ yasm
 unoconv
 ufraw
 x264
+x265
+fdk-aac
+lame
+opus
+libvpx
+ffmpeg  -> ./configure --prefix="/usr/local" --extra-cflags="-I/usr/local/include" --extra-ldflags="-L/usr/local/lib" --extra-libs="-ldl" --enable-gpl --enable-nonfree --enable-fontconfig --enable-frei0r  --enable-libass --enable-libfdk-aac --enable-libfaac --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopus --enable-libtheora --enable-libvorbis  --enable-libvpx --enable-libxvid --enable-libx264 --enable-libx265 --enable-version3
+qt-faststart
+clamav
+lcms
+zlib
+libwebp
+jasper (jpeg2000)
+GraphicsMagick
+three.js
+py-stl
+meshconv
+Xvfb
+libpng16
+pngquant
+phantomjs
+
 
