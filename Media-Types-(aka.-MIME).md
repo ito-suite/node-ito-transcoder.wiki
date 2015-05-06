@@ -8,13 +8,13 @@ To be clear, we NEED to know exactly what type of file we are dealing with befor
 
 ## METHOD
 
-Undertaking media-type detection is not a trivial task. Generally speaking, there are five methods of determining media-type (going from least to most trustworthy): 
+Undertaking media-type detection is not a trivial task. Generally speaking, there are six methods of determining media-type (going from least to most trustworthy): 
 
 - resource name
 - content type hint
 - metadata
 - magic bytes
-- stream analysis
+- container analysis
 - testing
 
 ### Resource Name
@@ -58,8 +58,22 @@ Many different types of documents (whether MS Office or Libreoffice based) use t
 
 ### Testing
 
-So what if all else fails and the only thing you know about the file is that its media-type is `application/octet-stream`? One school of thought would say: Throw an error, log the results and invite the user to try another file. Another possibility is to make a best guess and try to transcode the file in a sandbox with limited resources (perhaps in a VM). Here is where the resource name and metadata come into play. Using these two bits of information it is possible to identify which program could be used to test the file for mimetype. 
+So what if all else fails and the only thing you know about the file is that its media-type is `application/octet-stream`? One school of thought would say: Throw an error, log the results and invite the user to try another file. Another possibility is to make a best guess and try to transcode the file in a sandbox with limited resources (perhaps in a VM). Here is where the resource name and metadata come into play. Using these two bits of information it is possible to identify which program could be used to test the file for mimetype.
 
-## At the end of the day
+## Problems
 
-We use a [whitelist](https://raw.githubusercontent.com/ito-suite/node-ito-transcoder/master/bin/dict/media-types.json). As files are tested against the system they are added to the list manually. Open an issue if there is something you need to have transcoded that is not recognized.
+There are two main classes of problems with media-types:
+
+- Attack Vectors
+ - steganographic attack vectors (like gifar [gif + java])
+ - png decompression overflow
+ - out of bounds payloads
+- Off Spec Resources
+ - non-spec'ed resources (.obj)
+ - historical resources (.nbm) 
+ - hipster resources (.gifv)
+ - brand new media-types 
+
+At the end of the day we use a [whitelist](https://raw.githubusercontent.com/ito-suite/node-ito-transcoder/master/bin/dict/media-types.json) to accept only certain types of files. As files are tested against the system they are added to the list manually. Furthermore, we prefer to offer transcoded files to the user, which generally saves bandwidth and prevents several of the more common attack vectors since out of bounds data will **not** be trasformed into the new asset.
+
+Open an issue if there is something you need to have transcoded that is not recognized.
