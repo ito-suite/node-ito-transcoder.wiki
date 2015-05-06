@@ -19,7 +19,7 @@ Undertaking media-type detection is not a trivial task. Generally speaking, ther
 
 ### Resource Name
 
-First and foremost, the "resource name" (or suffix) of a file is not a trustworthy description of its media-type. It is trivial to change a file's suffix into `.mp3` when it is an `image/jpeg` - or anything else for that matter. For obvious reasons, this type of file will not playback in an `<audio>` tag in html. However, this can be used as an indicator for reasons explained below in **Testing**.
+First and foremost, the "resource name" (or extension) of a file is not a trustworthy description of its media-type. It is trivial to change a file's extension into `.mp3` when it is an `image/jpeg` - or anything else for that matter. For obvious reasons, this type of file will not playback in an `<audio>` tag in html. However, this can be used as an indicator for reasons explained below in **Testing**.
 
 ### Content Type Hint
 
