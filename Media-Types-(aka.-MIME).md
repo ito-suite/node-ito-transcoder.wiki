@@ -19,7 +19,7 @@ Undertaking media-type detection is not a trivial task. Generally speaking, ther
 
 ### Resource Name
 
-First and foremost, the "resource name" (or suffix) of a file is not a trustworthy description of its media-type. It is trivial to change a file's suffix into `.mp3` when it is an `image/jpeg` - or anything else for that matter. For obvious reasons, this type of file will not playback in an <audio> tag. This can be used as a "fallback" for reasons I'll explain later.
+First and foremost, the "resource name" (or suffix) of a file is not a trustworthy description of its media-type. It is trivial to change a file's suffix into `.mp3` when it is an `image/jpeg` - or anything else for that matter. For obvious reasons, this type of file will not playback in an `<audio>` tag in html. However, this can be used as an indicator for reasons explained below in **Testing**.
 
 ### Content Type Hint
 
@@ -36,7 +36,7 @@ Another approach to getting at the media-type is to use the file metadata often 
 - mplayer -identify
 - lesspipe
 
-The problem with metadata, however, is that it is not always present and because it is technically in **userspace**, it is not ultimately trustworthy. It can, however, be used as an indicator together with the resource name and testing to eliminate false-positives or uncertainty in many cases.
+The problem with metadata, however, is that it is not always present and because it is technically in **userspace**, it is not ultimately trustworthy. It can, however, be used as an indicator together with the resource name to eliminate false-positives or uncertainty in many cases. See **testing** below for more information.
 
 ### Magic Bytes
 
@@ -52,13 +52,15 @@ Another option is to use xdg-mime (which is GTK based and probably a show-stoppe
 
 To date, this yields the best results. We are still on the lookout for something better (that is not Java based), so feel free to drop us a line. 
 
+At any rate, if we know the content-type, then we can compare the content-type's allowed resource names with the resource name we have been given. Depending on our paranoia levels, given a mismatch, this would be an opportunity to advance to testing or error-throwing.
+
 ### Container Analysis
 
 Many different types of documents (whether MS Office or Libreoffice based) use the same magic bytes, such as `application/vnd`. This means that the container has to be opened and analysed further. It seems that `xdg-mime` is able to take care of this for us as well.
 
 ### Testing
 
-So what if all else fails and the only thing you know about the file is that its media-type is `application/octet-stream`? One school of thought would say: Throw an error, log the results and invite the user to try another file. Another possibility is to make a best guess and try to transcode the file in a sandbox with limited resources (perhaps in a VM). Here is where the resource name and metadata come into play. Using these two bits of information it is possible to identify which program could be used to test the file for mimetype.
+So what if all else fails and the only thing you know about the file is that its media-type is `application/octet-stream`? One school of thought would say: Throw an error, log the results and invite the user to try another file. Another possibility is to make a best guess and try to transcode the file in a sandbox with limited resources and low system priority (perhaps in a VM). Here is where the resource name and metadata come into play. Using these two bits of information it is possible to identify which program could be used to test the file for mimetype. Anyway, its never too late to throw an error. 
 
 ## Problems
 
@@ -68,6 +70,7 @@ There are two main classes of problems with media-types:
  - steganographic attack vectors (like gifar [gif + java])
  - png decompression overflow
  - out of bounds payloads
+ - something else dastardly
 - Off Spec Resources
  - non-spec'ed resources (.obj)
  - historical resources (.nbm) 
