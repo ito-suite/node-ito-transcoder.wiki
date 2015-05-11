@@ -29,6 +29,7 @@ If a server provides a file, it will also often tell the client what type of fil
 
 Another approach to getting at the media-type is to use the file metadata often present in media assets. There are a wide variety of tools for doing this, such as:
 
+- exiv2
 - exiftool
 - mediainfo
 - ffprobe
