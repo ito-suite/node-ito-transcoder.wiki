@@ -45,13 +45,13 @@ The first part of a file header often uses a sequence of bytes specific to the m
 
 `file -b --mime-type "pretty_much_any.mp3"`
 
-Would return something like `audio-mpeg`, but instead it invariably returns `application/octet-stream`. This has been fixed in 1:5.22+ - but now there [is a report](http://bugs.gw.com/view.php?id=444) that some mp4 containers are also being described as `application/octet-stream`.
+Would return something like `audio-mpeg`, but instead it invariably returns `application/octet-stream`. This has been fixed in 1:5.22+ - but now there [is a report](http://bugs.gw.com/view.php?id=444) that some mp4 containers are also being described as `application/octet-stream`. Indeed, just today (June 2015) with current `file` a video was determined to be an `audio/mp4`!!!
 
 Another option is to use xdg-mime (which is GTK based and probably a show-stopper for mac users).
 
 `xdg-mime query filetype "pretty_much_any.mp3"` 
 
-To date, this yields the best results. We are still on the lookout for something better (that is not Java based), so feel free to drop us a line. 
+To date, this yields the best results. We are still on the lookout for something better / cross-platform (that is not Java based), so feel free to drop us a line. 
 
 At any rate, if we know the content-type, then we can compare the content-type's allowed resource names with the resource name we have been given. Depending on our paranoia levels, given a mismatch, this would be an opportunity to advance to testing or error-throwing.
 
